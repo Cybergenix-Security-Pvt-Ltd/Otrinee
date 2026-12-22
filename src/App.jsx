@@ -42,7 +42,7 @@ function Hero() {
           <div className="hero-orbit orbit-c" />
           <div className="hero-core">
             <div className="core-ring ring-a" /><div className="core-ring ring-b" />
-            <div className="core-logo"><span className="core-mark"><i /><i /><i /></span><span>otrinee</span></div>
+            <div className="core-logo"><img className="core-logo-image" src="/otrinee-logo.jpg" alt="" /></div>
             <span className="core-caption">ENGINEERED FOR WHAT’S NEXT</span>
           </div>
           <div className="visual-chip chip-patents"><span className="chip-icon">✳</span><span><b>49</b><small>patents & IPRs</small></span></div>
@@ -230,7 +230,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-main">
-          <div className="footer-brand-block"><Link className="brand footer-brand" to="/"><span className="brand-symbol" aria-hidden="true"><i /><i /><i /></span><span className="brand-word">otrinee<span>®</span></span></Link><p>Engineering a better tomorrow.<br />Proudly made in India.</p><span className="footer-founded">INNOVATING SINCE 2015</span></div>
+          <div className="footer-brand-block"><Link className="brand footer-brand" to="/"><img className="brand-logo-image" src="/otrinee-logo.jpg" alt="" /><span className="brand-word">otrinee<span>®</span></span></Link><p>Engineering a better tomorrow.<br />Proudly made in India.</p><span className="footer-founded">INNOVATING SINCE 2015</span></div>
           <div className="footer-nav-group"><span>EXPLORE</span><Link to="/#about">About Otrinee</Link><Link to="/#capabilities">Capabilities</Link><Link to="/products">Our products</Link><Link to="/whats-new">What’s new</Link><Link to="/#impact">Recognition</Link></div>
           <div className="footer-nav-group"><span>GET IN TOUCH</span><Link to="/#contact">Contact us <Icon name="arrowUp" size={14} /></Link><Link to="/#contact">Enquiry form</Link><Link to="/#contact">India · Global reach</Link></div>
           <Link className="back-top" to="/" aria-label="Back to top"><Icon name="arrowUp" size={18} /></Link>

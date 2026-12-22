@@ -25,7 +25,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link className="brand" to="/" aria-label="Otrinee home" onClick={closeMenu}>
-          <span className="brand-symbol" aria-hidden="true"><i /><i /><i /></span>
+          <img className="brand-logo-image" src="/otrinee-logo.jpg" alt="" />
           <span className="brand-word">otrinee<span>®</span></span>
         </Link>
         <button

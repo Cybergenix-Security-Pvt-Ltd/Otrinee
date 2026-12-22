@@ -33,10 +33,7 @@ button { cursor: pointer; }
 .brand { display: inline-flex; align-items: center; gap: 10px; }
 .brand-word { font: 800 24px/1 'Manrope', sans-serif; letter-spacing: -.08em; }
 .brand-word > span { position: relative; top: -8px; margin-left: 2px; font: 500 9px 'DM Sans', sans-serif; letter-spacing: 0; }
-.brand-symbol { display: flex; width: 25px; height: 25px; align-items: center; gap: 3px; justify-content: center; transform: skew(-20deg); }
-.brand-symbol i { display: block; width: 5px; height: 17px; border-radius: 2px; background: var(--cyan); }
-.brand-symbol i:nth-child(2) { height: 22px; opacity: .7; }
-.brand-symbol i:nth-child(3) { height: 12px; opacity: .5; }
+.brand-logo-image { display: block; width: 40px; height: 40px; border-radius: 3px; background: #fff; object-fit: contain; }
 .main-nav { display: flex; align-items: center; gap: 38px; color: rgba(255,255,255,.78); font-size: 12px; font-weight: 500; }
 .main-nav > a:not(.nav-cta) { transition: color .2s; }
 .main-nav > a:not(.nav-cta):hover { color: #fff; }
@@ -79,11 +76,8 @@ button { cursor: pointer; }
 .hero-core { position: absolute; top: 50%; left: 50%; display: flex; width: 220px; height: 220px; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid rgba(111,218,237,.45); border-radius: 50%; background: radial-gradient(circle at 50% 35%, #164b64, #092539 68%); box-shadow: 0 0 90px rgba(35,197,223,.17), inset 0 0 60px rgba(30,183,216,.15); transform: translate(-50%,-50%); }
 .core-ring { position: absolute; width: 182px; height: 182px; border: 1px solid rgba(116,226,240,.12); border-radius: 50%; }
 .ring-b { width: 150px; height: 150px; }
-.core-logo { z-index: 1; display: flex; align-items: center; gap: 10px; font: 700 25px 'Manrope', sans-serif; letter-spacing: -.08em; }
-.core-mark { display: flex; gap: 3px; transform: skew(-20deg); }
-.core-mark i { width: 5px; height: 17px; background: var(--cyan); }
-.core-mark i:nth-child(2) { height: 22px; opacity: .7; }
-.core-mark i:nth-child(3) { height: 12px; opacity: .5; }
+.core-logo { z-index: 1; display: grid; place-items: center; }
+.core-logo-image { display: block; width: 116px; height: 116px; border-radius: 50%; background: #fff; object-fit: contain; }
 .core-caption { margin-top: 12px; color: #86b8c5; font-size: 7px; letter-spacing: .19em; }
 .visual-chip { position: absolute; z-index: 2; display: flex; min-width: 140px; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid rgba(157,214,225,.19); border-radius: 4px; background: rgba(13,42,61,.89); box-shadow: 0 12px 30px rgba(0,0,0,.18); backdrop-filter: blur(8px); }
 .visual-chip span:last-child { display: flex; flex-direction: column; gap: 3px; }
