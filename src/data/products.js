@@ -6,6 +6,9 @@ export const products = [
     group: 'Electronics',
     tone: 'power',
     mark: '01',
+    description: 'Otrinee’s electronics portfolio includes specialized power supplies focused on precision and proven reliability.',
+    features: ['Specialized power supply solutions', 'Precision-focused engineering', 'Product details tailored to the selected application'],
+    applications: ['Electronics projects requiring a specialized power supply'],
   },
   {
     id: 'filters',
@@ -14,6 +17,9 @@ export const products = [
     group: 'Air',
     tone: 'filter',
     mark: '02',
+    description: 'HEPA and medical-grade filters engineered for critical spaces, with a focus on dependable filtration.',
+    features: ['HEPA and medical-grade filter options', 'Engineered for critical spaces'],
+    applications: ['Critical-space filtration', 'Medical-grade filtration applications'],
   },
   {
     id: 'detox',
@@ -22,6 +28,9 @@ export const products = [
     group: 'Air',
     tone: 'detox',
     mark: '03',
+    description: 'Air detoxification solutions bring advanced air treatment together with a practical, application-led approach.',
+    features: ['Air detoxification solutions', 'Advanced air treatment'],
+    applications: ['Air treatment applications'],
   },
   {
     id: 'purifiers',
@@ -30,6 +39,9 @@ export const products = [
     group: 'Air',
     tone: 'purifier',
     mark: '04',
+    description: 'A portfolio spanning purifiers, smoke neutralizers and sterilizers, developed for cleaner air and healthier environments.',
+    features: ['Air purifiers', 'Smoke neutralizers', 'Sterilizers'],
+    applications: ['Air quality and treatment applications'],
   },
   {
     id: 'ionizers',
@@ -38,6 +50,9 @@ export const products = [
     group: 'Air',
     tone: 'ionizer',
     mark: '05',
+    description: 'Ionizer solutions bring Otrinee’s ion technology portfolio to modern spaces.',
+    features: ['Ionizer solutions', 'Designed for modern spaces'],
+    applications: ['Ionization applications in modern spaces'],
   },
   {
     id: 'ozonizers',
@@ -46,6 +61,9 @@ export const products = [
     group: 'Water',
     tone: 'ozone',
     mark: '06',
+    description: 'Ozonizer systems are available for air and water treatment, with a focus on targeted treatment.',
+    features: ['Ozonizers for air', 'Ozonizers for water', 'Targeted treatment systems'],
+    applications: ['Air treatment', 'Water treatment'],
   },
   {
     id: 'scenting',
@@ -54,6 +72,9 @@ export const products = [
     group: 'Air',
     tone: 'scent',
     mark: '07',
+    description: 'Air scenting machines are designed to help create a considered first impression in a space.',
+    features: ['Air scenting machines', 'Purpose-designed for ambient scenting'],
+    applications: ['Scenting spaces and environments'],
   },
   {
     id: 'oxygen',
@@ -62,6 +83,9 @@ export const products = [
     group: 'Medical',
     tone: 'oxygen',
     mark: '08',
+    description: 'Oxygen generation systems offer dependable oxygen generation for applications where it matters.',
+    features: ['Oxygen generation systems', 'Dependability-focused solutions'],
+    applications: ['Applications requiring oxygen generation'],
   },
   {
     id: 'water',
@@ -70,6 +94,9 @@ export const products = [
     group: 'Water',
     tone: 'water',
     mark: '09',
+    description: 'This portfolio brings together water treatment, composting and recycled textiles for smarter treatment and circular material solutions.',
+    features: ['Water treatment', 'Composting solutions', 'Recycled textiles'],
+    applications: ['Water treatment', 'Composting', 'Circular material solutions'],
   },
   {
     id: 'automation',
@@ -78,6 +105,9 @@ export const products = [
     group: 'Electronics',
     tone: 'automation',
     mark: '10',
+    description: 'PLC automation and customized electronics provide purpose-built control for complex systems.',
+    features: ['PLC automation', 'Customized electronics', 'Purpose-built control'],
+    applications: ['Complex systems requiring automation or customized electronics'],
   },
   {
     id: 'rail',
@@ -86,6 +116,9 @@ export const products = [
     group: 'Mobility',
     tone: 'rail',
     mark: '11',
+    description: 'Rail and metro components include brakes, timing belts, TX/RX sensors and receivers.',
+    features: ['Brakes', 'Timing belts', 'TX/RX sensors and receivers'],
+    applications: ['Rail systems', 'Metro systems'],
   },
   {
     id: 'scrubbers',
@@ -94,6 +127,9 @@ export const products = [
     group: 'Air',
     tone: 'scrubber',
     mark: '12',
+    description: 'STP gas and odour scrubbers provide industrial odour control with a lighter-footprint approach.',
+    features: ['STP gas scrubbers', 'Odour scrubbers', 'Industrial odour control'],
+    applications: ['STP gas treatment', 'Industrial odour control'],
   },
 ]
 

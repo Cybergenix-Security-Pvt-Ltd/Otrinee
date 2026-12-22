@@ -1,8 +1,8 @@
 import { Icon } from './Icons'
 
-function ProductIllustration({ tone }) {
+export function ProductIllustration({ tone, className = '' }) {
   return (
-    <div className={`product-art art-${tone}`} aria-hidden="true">
+    <div className={`product-art art-${tone} ${className}`} aria-hidden="true">
       <div className="art-orbit orbit-one" />
       <div className="art-orbit orbit-two" />
       <div className="art-device">
@@ -18,18 +18,26 @@ function ProductIllustration({ tone }) {
   )
 }
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, onSelect }) {
   return (
     <article className="product-card">
-      <ProductIllustration tone={product.tone} />
-      <div className="product-card-content">
-        <div className="product-card-top"><span className="product-index">{product.mark}</span><span className="product-tag">{product.group}</span></div>
-        <h3>{product.name}</h3>
-        <p>{product.short}</p>
-        <a href="#contact" className="product-link" aria-label={`Enquire about ${product.name}`}>
-          Explore solution <Icon name="arrow" size={17} />
-        </a>
-      </div>
+      <button
+        className="product-card-action"
+        type="button"
+        onClick={() => onSelect(product)}
+        aria-label={`View details for ${product.name}`}
+      >
+        <ProductIllustration tone={product.tone} />
+        <span className="product-card-content">
+          <span className="product-card-top">
+            <span className="product-index">{product.mark}</span>
+            <span className="product-tag">{product.group}</span>
+          </span>
+          <span className="product-card-title">{product.name}</span>
+          <span className="product-card-description">{product.short}</span>
+          <span className="product-link">View details <Icon name="arrow" size={17} /></span>
+        </span>
+      </button>
     </article>
   )
 }

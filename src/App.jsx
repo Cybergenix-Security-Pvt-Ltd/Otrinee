@@ -1,8 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
-import ProductCard from './components/ProductCard'
+import ProductGrid from './components/ProductGrid'
+import HomeUpdates from './components/HomeUpdates'
 import { Icon } from './components/Icons'
-import { productFilters, products } from './data/products'
+import ProductsPage from './pages/Products'
+import WhatsNewPage from './pages/WhatsNew'
 
 function SectionHeading({ eyebrow, title, copy, light = false }) {
   return (
@@ -137,22 +140,17 @@ function Capabilities() {
 }
 
 function Products() {
-  const [activeFilter, setActiveFilter] = useState('All solutions')
-  const filteredProducts = useMemo(
-    () => activeFilter === 'All solutions' ? products : products.filter(product => product.group === activeFilter),
-    [activeFilter],
-  )
   return (
     <section className="section products-section" id="solutions">
       <div className="container">
         <div className="products-heading-row">
           <SectionHeading eyebrow="What we make" title={<>Made to solve<br />what matters.</>} copy="A broad portfolio of technologies. One simple belief: the best solutions make life better." />
-          <a className="text-link-dark products-contact-link" href="#contact">Have a challenge in mind? <Icon name="arrow" size={17} /></a>
+          <div className="products-heading-actions">
+            <Link className="text-link-dark products-contact-link" to="/products">View all products <Icon name="arrow" size={17} /></Link>
+            <a className="text-link-dark products-contact-link" href="#contact">Have a challenge in mind? <Icon name="arrow" size={17} /></a>
+          </div>
         </div>
-        <div className="filter-row" role="group" aria-label="Filter products by category">
-          {productFilters.map(filter => <button className={`filter-button ${activeFilter === filter ? 'active' : ''}`} aria-pressed={activeFilter === filter} key={filter} onClick={() => setActiveFilter(filter)}>{filter}<span>{filter === 'All solutions' ? products.length : products.filter(product => product.group === filter).length}</span></button>)}
-        </div>
-        <div className="product-grid" aria-live="polite">{filteredProducts.map(product => <ProductCard key={product.id} product={product} />)}</div>
+        <ProductGrid limit={6} />
       </div>
     </section>
   )
@@ -161,7 +159,7 @@ function Products() {
 function Certifications() {
   const certifications = ['ISO 9001', 'ISO 14001', 'ISO 13485', 'CE']
   return (
-    <section className="cert-section">
+    <section className="cert-section" id="quality">
       <div className="container cert-layout">
         <div className="cert-intro"><span className="eyebrow">Built on trust</span><h2>Quality isn’t a checkbox.<br /><span>It’s our baseline.</span></h2><p>Every product and process is held to rigorous international benchmarks for quality, environmental responsibility and safety.</p></div>
         <div className="cert-grid">{certifications.map((cert, i) => <div className="cert-badge" key={cert}><div className="cert-seal"><span>{i === 3 ? 'CE' : 'ISO'}</span><i>{i === 3 ? '✓' : `0${i + 1}`}</i></div><strong>{cert}</strong><small>{['Quality management', 'Environmental management', 'Medical devices quality', 'European conformity'][i]}</small></div>)}</div>
@@ -232,34 +230,65 @@ function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-main">
-          <div className="footer-brand-block"><a className="brand footer-brand" href="#home"><span className="brand-symbol" aria-hidden="true"><i /><i /><i /></span><span className="brand-word">otrinee<span>®</span></span></a><p>Engineering a better tomorrow.<br />Proudly made in India.</p><span className="footer-founded">INNOVATING SINCE 2015</span></div>
-          <div className="footer-nav-group"><span>EXPLORE</span><a href="#about">About Otrinee</a><a href="#capabilities">Capabilities</a><a href="#solutions">Our solutions</a><a href="#impact">Recognition</a></div>
-          <div className="footer-nav-group"><span>GET IN TOUCH</span><a href="#contact">Contact us <Icon name="arrowUp" size={14} /></a><a href="#contact">Enquiry form</a><a href="#contact">India · Global reach</a></div>
-          <a className="back-top" href="#home" aria-label="Back to top"><Icon name="arrowUp" size={18} /></a>
+          <div className="footer-brand-block"><Link className="brand footer-brand" to="/"><span className="brand-symbol" aria-hidden="true"><i /><i /><i /></span><span className="brand-word">otrinee<span>®</span></span></Link><p>Engineering a better tomorrow.<br />Proudly made in India.</p><span className="footer-founded">INNOVATING SINCE 2015</span></div>
+          <div className="footer-nav-group"><span>EXPLORE</span><Link to="/#about">About Otrinee</Link><Link to="/#capabilities">Capabilities</Link><Link to="/products">Our products</Link><Link to="/whats-new">What’s new</Link><Link to="/#impact">Recognition</Link></div>
+          <div className="footer-nav-group"><span>GET IN TOUCH</span><Link to="/#contact">Contact us <Icon name="arrowUp" size={14} /></Link><Link to="/#contact">Enquiry form</Link><Link to="/#contact">India · Global reach</Link></div>
+          <Link className="back-top" to="/" aria-label="Back to top"><Icon name="arrowUp" size={18} /></Link>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Otrinee®. All rights reserved.</span><span>THOUGHTFULLY ENGINEERED. PURPOSEFULLY MADE.</span><a href="#home">Back to top ↑</a></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Otrinee®. All rights reserved.</span><span>THOUGHTFULLY ENGINEERED. PURPOSEFULLY MADE.</span><Link to="/">Back to top ↑</Link></div>
       </div>
     </footer>
   )
 }
 
-export default function App() {
+function HomePage() {
+  return (
+    <main>
+      <Hero />
+      <TrustStrip />
+      <About />
+      <Research />
+      <Capabilities />
+      <Products />
+      <HomeUpdates />
+      <Certifications />
+      <Impact />
+      <Commitment />
+      <Contact />
+    </main>
+  )
+}
+
+function SiteLayout() {
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.hash) {
+      const sectionId = decodeURIComponent(location.hash.slice(1))
+      requestAnimationFrame(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' }))
+      return
+    }
+    window.scrollTo(0, 0)
+  }, [location.pathname, location.hash])
+
   return (
     <>
       <Header />
-      <main>
-        <Hero />
-        <TrustStrip />
-        <About />
-        <Research />
-        <Capabilities />
-        <Products />
-        <Certifications />
-        <Impact />
-        <Commitment />
-        <Contact />
-      </main>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/whats-new" element={<WhatsNewPage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
       <Footer />
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <SiteLayout />
+    </BrowserRouter>
   )
 }
